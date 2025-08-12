@@ -39,10 +39,6 @@
 | **Metadatos Automáticos** | Genera `details.xml` con versión, fabricante y hash |
 | **Protección** | Firma SHA256 contra modificaciones no autorizadas |
 
-### 🖼️ Visuales
-![Interfaz GUI](assets/screenshots/gui-1.png)  
-*Interfaz principal para creación de proyectos*
-
 ---
 
 ## 💻 Requisitos del Sistema
