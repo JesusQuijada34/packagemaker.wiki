@@ -1,7 +1,5 @@
 # Wiki: Influent Package Maker (IPM) - Documentación Completa
 
-![Banner IPM](assets/screenshots/gui-1.png)
-
 ## 📖 Tabla de Contenidos
 1. [Introducción](#-introducción)
 2. [Características Principales](#-características-principales)
