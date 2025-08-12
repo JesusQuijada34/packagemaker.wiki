@@ -1,22 +1,15 @@
----
-## 📬 Contacto  
-**Soporte técnico**: [soporte@influent.dev](mailto:soporte@influent.dev)  
-**Telegram**: [@JesusQuijada34](https://t.me/JesusQuijada34)  
-**Reportar bugs**: [Issues GitHub](https://github.com/jesusquijada34/packagemaker/issues)  
+<div style="display: flex; gap: 15px; justify-content: center; padding-top: 15px;">
+  <a href="https://github.com/jesusquijada34" target="_blank">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/github.png" alt="GitHub" width="32">
+  </a>
+  <a href="https://t.me/JesusQuijada34" target="_blank">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/telegram-app.png" alt="Telegram" width="32">
+  </a>
+  <a href="mailto:jesusdavid.34553902@gmail.com" target="_blank">
+    <img src="https://img.icons8.com/ios-filled/50/ffffff/email.png" alt="Email" width="32">
+  </a>
+</div>
 
-## 🔗 Enlaces útiles  
-[Repositorio GitHub](https://github.com/jesusquijada34/packagemaker) |  
-[Licencia GPL-3.0](https://github.com/jesusquijada34/packagemaker/blob/main/LICENSE) |  
-[FAQ](#-preguntas-frecuentes)  
-
-## ⚖️ Legal  
-**Influent Package Maker** © 2024 - Jesús Quijada  
-Software libre bajo licencia [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html).  
-*"Influent" y el logo son marcas registradas.*  
-
----
-
-[↑ Volver al inicio](#-introducción)  
-![GitHub](https://img.shields.io/badge/GitHub-Repositorio-181717?logo=github) 
-![Telegram](https://img.shields.io/badge/Telegram-Soporte-26A5E4?logo=telegram)  
-*Hecho con ❤️ por [@JesusQuijada34](https://github.com/jesusquijada34)*  
+<p style="text-align: center; color: #777; margin-top: 10px; font-size: 14px;">
+  © 2024 Influent Package Maker | <a href="#-introducción" style="color: #4dabf7;">↑ Volver arriba</a>
+</p>
