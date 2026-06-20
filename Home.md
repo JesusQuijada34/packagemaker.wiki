@@ -1,226 +1,28 @@
-# Wiki: Influent Package Maker (IPM) - Documentación Completa
+# Influent Package Maker Wiki
 
-## 📖 Tabla de Contenidos
-1. [Introducción](#-introducción)
-2. [Características Principales](#-características-principales)
-3. [Requisitos del Sistema](#-requisitos-del-sistema)
-4. [Instalación](#-instalación)
-5. [Guía de Uso](#-guía-de-uso)
-6. [Estructura de Paquetes](#-estructura-de-paquetes)
-7. [Solución de Problemas](#-solución-de-problemas)
-8. [FAQ](#-preguntas-frecuentes)
-9. [Soporte](#-soporte)
-10. [Roadmap](#-roadmap)
-11. [Contribuir](#-contribuir)
+## Introducción a Influent Package Maker
 
----
+**Influent Package Maker** es un entorno de desarrollo integrado (IDE) profesional diseñado para simplificar la creación, empaquetado y distribución de aplicaciones Python. Se distingue por su interfaz moderna, inspirada en Windows 11, y su capacidad para generar paquetes Fluthin (`.iflapp`) multiplataforma. Esta herramienta está pensada para desarrolladores que buscan una solución todo-en-uno para el ciclo de vida completo de sus aplicaciones, desde la codificación hasta la distribución.
 
-## 🌟 Introducción
+## Características Principales
 
-**Influent Package Maker (IPM)** es un sistema modular de gestión y empaquetado de aplicaciones creado por **Jesús Quijada (@JesusQuijada34)**. Diseñado para simplificar el desarrollo de software distribuible, especialmente en entornos Linux como Zorin OS, IPM combina:
+Influent Package Maker ofrece un conjunto robusto de características que facilitan el desarrollo y la gestión de proyectos Python:
 
-- 🎨 **Enfoque estético** en interfaces
-- 🧩 **Modularidad** extrema
-- 🔒 **Protección** con hash SHA256
-- 💻 **Compatibilidad multiplataforma** (Linux/Windows)
+*   **Interfaz Moderna Windows 11**: Disfruta de una experiencia de usuario intuitiva con una barra de título personalizada, efectos visuales avanzados (acrílico, mica, blur) y un tema oscuro consistente que sigue las directrices de diseño modernas.
+*   **Sistema de Compilación Avanzado**: Automatiza la detección de scripts candidatos, la extracción de clases, la gestión de dependencias y la minificación del código. Incluye integración con `.gitignore` para excluir archivos innecesarios y una limpieza automática de artefactos post-compilación para mantener tu proyecto ordenado.
+*   **Métodos de Blindado**: Protege tu código con opciones de empaquetado como **Simple Blind** (empaqueta todo en un `.iflappb`) y **Super Blind** (separa clases por script y aplica encriptación avanzada), ofreciendo diferentes niveles de seguridad.
+*   **Multi-Plataforma**: Genera ejecutables para **Windows** (`.exe` con PyInstaller), **Android** (`.apk` vía Buildozer) y **Linux** (AppImage y paquetes nativos con renderizado de iconos mejorado).
+*   **Gestión de Proyectos**: Visualiza y gestiona todos tus proyectos locales e instalados desde una interfaz unificada, permitiendo la instalación y desinstalación con un solo clic.
+*   **Ejecución de Scripts**: Ejecuta scripts Python directamente desde la interfaz.
+*   **SHA Protección SHA256**: Cada proyecto incluye protección mediante hash SHA256 para garantizar la integridad.
+*   **Accesos Directos**: Crea accesos directos en Windows automáticamente.
 
-> 📌 **Filosofía**: "Organización creativa y técnica para desarrolladores autónomos"
+## Novedades en v3.2.7-26.05-20.13
 
----
+La versión `v3.2.7-26.05-20.13` introduce mejoras significativas en la experiencia de desarrollo y optimizaciones clave:
 
-## ✨ Características Principales
-
-### 🔧 Funcionalidades Clave
-| Función | Descripción |
-|---------|-------------|
-| **Interfaz Dual** | GUI (PyQt5) + Terminal interactiva con colores ANSI |
-| **Formatos** | `.iflapp` (normal) y `.iflappb` (bundle) |
-| **Gestión Completa** | Crear, construir, instalar/desinstalar paquetes |
-| **Metadatos Automáticos** | Genera `details.xml` con versión, fabricante y hash |
-| **Protección** | Firma SHA256 contra modificaciones no autorizadas |
-
----
-
-## 💻 Requisitos del Sistema
-
-### 📋 Requisitos Mínimos
-- **SO**: Linux (Ubuntu/Debian/Zorin) o Windows 10+
-- **Python**: 3.10 o superior
-- **RAM**: 2GB (4GB recomendado)
-- **Espacio**: 200MB libres
-
-### 📦 Dependencias
-```bash
-# Instalar dependencias básicas
-pip install -r ./lib/requirements.txt
-```
-
----
-
-## 📥 Instalación
-
-### Método 1: Desde GitHub
-```bash
-git clone https://github.com/jesusquijada34/packagemaker.git
-cd packagemaker
-python3 packagemaker.py  # Ejecutar interfaz gráfica
-```
-
-### Método 2: Instalador Automático (Linux)
-```bash
-wget https://github.com/jesusquijada34/packagemaker/raw/main/autorun
-chmod +x ./autorun
-./autorun
-```
-
----
-
-## 🛠️ Guía de Uso
-
-### 1. Crear un Nuevo Proyecto
-**En GUI**:
-1. Seleccionar "Crear Proyecto"
-2. Rellenar:
-   - Fabricante (ej: `influent`)
-   - Nombre interno (ej: `camera`)
-   - Versión (ej: `1`, lo demás se completa dependiendo del entorno gráfico)
-   - Tener en cuenta lo siguiente:
-     - Danenone (hecho en linux)
-     - Knosthalij (hecho en Windows)
-
-**En Terminal**:
-```bash
-# Seleccionar opción 1 (MAKE NEW PROJECT)
-$ python3 packagemaker-term.py
-```
-
-### 2. Construir Paquete
-![Construcción](assets/screenshots/gui-2.png)
-- Elige entre `.iflapp` o `.iflappb`
-- Genera automáticamente:
-  - `details.xml` con metadatos
-  - `LICENSE` (GPL por defecto)
-  - Estructura de carpetas estándar
-
-### 3. Instalar/Desinstalar
-- Utiliza el Flatr Handler para asociar los paquetes al registro e instalarlos como una app (requiere python)
-- o (alternativa si no usas windows)
-- Utiliza la tienda, allí se gestiona mejor el Instalar o Desinstalar
-
----
-
-## 📦 Estructura de Paquetes
-
-Cada paquete sigue esta estructura:
-```
-influent.[appname].[version]-[date]-danenone/
-├── app/
-│   ├── app-icon.ico
-│   ├── .app-container
-├── assets/
-│   ├── .assets-container
-├── config/
-│   ├── .config-container
-├── docs/
-│   ├── .docs-container
-├── lib/
-│   ├── .lib-container
-│   ├── requirements.txt
-├── source/
-│   ├── .source-container
-├── details.xml  # Metadatos con hash SHA256
-├── LICENSE
-├── .storedetail # hash inicial de la tienda
-└── [appname].py  # Script principal
-```
-
-Ejemplo de `details.xml`:
-```xml
-<app>
-  <publisher>influent</publisher>
-  <app>camera</app>
-  <name>Influent Camera</name>
-  <version>v1-25.08-14.05-danenone</version>
-  <with>linux</with>
-  <danenone>25.08-14.06</danenone>
-  <correlationid>b8539a2301cc1d392ba692b914b6417decb240b9ae167c7a4fa392ad4faae68e</correlationid>
-  <rate>Todas las edades</rate>
-</app>
-```
-
----
-
-## 🚨 Solución de Problemas
-
-### Problema 1: Error al instalar PyQt5
-```bash
-# Solución para Linux:
-sudo apt-get install python3-pyqt5
-```
-```
-REM Solución para Windows:
-pip install PyQt5 --pre
-```
-
-### Problema 2: Hash SHA256 no coincide
-1. Verifica que `details.xml` y `.storedetail` coincidan
-2. Reconstruye el paquete ejecutando la app en modo interfaz si tu sistema es compatible con QT5, de lo contrario ejecutalo en modo terminal.
-3. Vuelve a comparar el hash y si es igual, el paquete es seguro en la nube y en cualquier dispositivo, sino, se trata de un spyware
-
-### Problema 3: La GUI no se abre
-Ejecuta en modo debug:
-```bash
-python packagemaker-term.py --debug
-```
-Los resultados envialos a mi (cuenta de Telegram)[t.me/JesusQuijada34]
-
----
-
-## ❓ Preguntas Frecuentes
-
-**Q: ¿Cómo actualizo IPM?**  
-Desde la tienda, allí se comparan las versiones y se descargan con tu consentimiento
-
-**Q: ¿Puedo usar IPM para paquetes comerciales?**  
-✅ Sí, pero debes incluir la licencia GPL.
-
-**Q: ¿Dónde se instalan los paquetes?**  
-- Linux: `~/Documentos/Flatr Apps/`
-- Windows: `<perfil>\My Documents\Flatr Apps`
-
----
-
-## 📞 Soporte
-
-¿Necesitas ayuda? Contáctame en:
-- **Telegram**: [@JesusQuijada34](https://t.me/JesusQuijada34)
-- **GitHub Issues**: [Reportar problema](https://github.com/jesusquijada34/packagemaker/issues)
-
----
-
-## 🚀 Roadmap
-
-### Próximas Funcionalidades
-- 🔄 **Integración con Flatr Store** (Tienda de apps)
-- 📱 **Soporte para Android** (Terminal mode)
-- 🤖 **Asistente por voz** con Gabo AI
-
----
-
-## 🤝 Contribuir
-
-1. Haz fork del repositorio
-2. Crea una rama (`git checkout -b feature/nueva-funcion`)
-3. Haz commit de tus cambios (`git commit -m 'Añade X función'`)
-4. Haz push a la rama (`git push origin feature/nueva-funcion`)
-5. Abre un Pull Request
-
-📌 **Guía completa**: [CONTRIBUTING.md](https://github.com/jesusquijada34/packagemaker/blob/main/CONTRIBUTING.md)
-
----
-
-📜 **Licencia**: GPL-3.0  
-💻 **Repositorio**: [github.com/jesusquijada34/packagemaker](https://github.com/jesusquijada34/packagemaker)  
-🌐 **Sitio Web**: [jesusquijada34.github.io](https://jesusquijada34.github.io/)  
-
-*"Organiza, construye y distribuye con estilo"* - Jesús Quijada
+*   **Más Editores Soportados**: El diálogo "Abrir con" ahora detecta y permite abrir proyectos con una gama más amplia de editores de código, incluyendo **Zed**, **Fleet**, **Emacs**, **Geany**, **Kate** y **Gedit**.
+*   **Renderizado de Iconos en Linux**: Mejorada la detección y el renderizado de iconos para editores en entornos Linux, asegurando una visualización correcta.
+*   **Exclusión de Archivos con .gitignore**: El proceso de compilación ahora respeta el archivo `.gitignore`, excluyendo automáticamente archivos y directorios como `.git`, `.github`, `.vscode`.
+*   **Limpieza Automática de Artefactos de Compilación**: Los directorios `build/`, `dist/` y los archivos `.spec` generados por PyInstaller se eliminan automáticamente después de cada compilación, tanto en la GUI como en la CLI (`compile` y `--buildthis`).
+*   **Correcciones y Optimizaciones**: Solucionados errores como `TypeError` en `EditorInfo`, el bug de fondos blancos al maximizar la ventana y gradientes radiales innecesarios en iconos de editores.
